@@ -1,0 +1,4 @@
+Flask>=3.0
+Pillow>=10.0
+nudenet>=3.4
+pytest>=7.0
