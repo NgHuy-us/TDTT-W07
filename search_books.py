@@ -40,3 +40,40 @@ def search_books(keyword="", category=None, min_price=None, max_price=None):
             continue
         results.append(book)
     return results
+
+def print_results(results):
+    if not results:
+        print("Không tìm thấy sách phù hợp.")
+        return
+    print(f"Tìm thấy {len(results)} sách:")
+    for b in results:
+        print(f"  [{b['id']:>2}] {b['title']} - {b['author']} ({b['category']}) - {b['price']:,}đ")
+ 
+ 
+def interactive():
+    print("=== TÌM KIẾM SÁCH === (gõ 'q' để thoát)")
+    while True:
+        keyword = input("Từ khóa (tên sách/tác giả): ").strip()
+        if keyword.lower() == "q":
+            break
+        category = input("Thể loại (Enter để bỏ qua): ").strip() or None
+        print_results(search_books(keyword, category))
+        print()
+ 
+ 
+def main():
+    parser = argparse.ArgumentParser(description="Tìm kiếm sách")
+    parser.add_argument("keyword", nargs="?", default=None, help="Từ khóa: tên sách hoặc tác giả")
+    parser.add_argument("-c", "--category", help="Lọc theo thể loại")
+    parser.add_argument("--min-price", type=int, help="Giá tối thiểu")
+    parser.add_argument("--max-price", type=int, help="Giá tối đa")
+    args = parser.parse_args()
+ 
+    if args.keyword is None and not args.category and args.min_price is None and args.max_price is None:
+        interactive()
+    else:
+        print_results(search_books(args.keyword or "", args.category, args.min_price, args.max_price))
+ 
+ 
+if __name__ == "__main__":
+    main()
