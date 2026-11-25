@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Mở gian hàng{% endblock %}
+{% block content %}
+<div class="card auth">
+  <h2>Mở gian hàng</h2>
+  <p class="section-sub">Mỗi người bán chỉ có một gian hàng.</p>
+  <form method="post">
+    <div class="field"><label>Tên đăng nhập</label><input name="username" required></div>
+    <div class="field"><label>Mật khẩu <span class="hint">(ít nhất 6 ký tự)</span></label><input type="password" name="password" minlength="6" required></div>
+    <div class="field"><label>Tên gian hàng</label><input name="stall_name" required></div>
+    <button class="btn btn-green" style="width:100%">Tạo gian hàng</button>
+  </form>
+  <p style="text-align:center;margin-top:20px">Đã có gian hàng? <a href="{{ url_for('security.login') }}"><b>Đăng nhập</b></a></p>
+</div>
+{% endblock %}

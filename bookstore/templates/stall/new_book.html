@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block title %}Đăng sách mới{% endblock %}
+{% block content %}
+<h2 class="section-title">Đăng sách mới</h2>
+<p class="section-sub">Gian hàng: <b>{{ g.stall.name }}</b> — điền thông tin sách bạn muốn bán.</p>
+<div class="grid-2">
+  <form class="card" method="post" id="bookForm" enctype="multipart/form-data" novalidate>
+    <h2>Thông tin sách</h2>
+    <div class="field" id="f-name">
+      <label>Tên sách *</label>
+      <input name="name" id="name" maxlength="200" value="{{ form.name }}" placeholder="VD: Dế Mèn phiêu lưu ký">
+      <div class="err">Vui lòng nhập tên sách.</div>
+    </div>
+    <div class="field" id="f-image">
+      <label>Ảnh bìa <span class="hint">(JPG/PNG/WEBP, tối đa {{ max_image_mb }} MB — ảnh được kiểm duyệt trước khi đăng)</span></label>
+      <label class="dropzone" id="drop">
+        <input type="file" name="image" id="image" accept="image/jpeg,image/png,image/webp">
+        <span id="dropText">📷 <b>Chọn ảnh</b> hoặc kéo thả vào đây</span>
+      </label>
+      <div class="err" id="imgErr">Ảnh không hợp lệ.</div>
+    </div>
+    <div class="field">
+      <label>Mô tả <span class="hint">(tình trạng sách, năm xuất bản…)</span></label>
+      <textarea name="description" id="desc" rows="5" maxlength="2000" placeholder="Sách còn mới 90%, bìa cứng…">{{ form.description }}</textarea>
+    </div>
+    <div class="field" id="f-price">
+      <label>Giá bán * <span class="hint">({{ "{:,}".format(min_price).replace(",", ".") }} – {{ "{:,}".format(max_price).replace(",", ".") }} ₫)</span></label>
+      <div class="price-wrap"><input name="price" id="price" inputmode="numeric" value="{{ form.price }}" placeholder="85.000"><span>₫</span></div>
+      <div class="err">Giá phải từ {{ "{:,}".format(min_price).replace(",", ".") }} đến {{ "{:,}".format(max_price).replace(",", ".") }} ₫.</div>
+    </div>
+    <div class="field" id="f-tags">
+      <label>Thẻ * <span class="hint">(ít nhất 1 thẻ — nhấn Enter hoặc dấu phẩy để thêm)</span></label>
+      <div class="tags-box" id="tagsBox"><input id="tagInput" placeholder="tiểu thuyết, thiếu nhi…"></div>
+      <input type="hidden" name="tags" id="tags" value="{{ form.tags }}">
+      <div class="err">Sách phải có ít nhất 1 thẻ.</div>
+    </div>
+    <label class="check"><input type="checkbox" name="publish" value="1" {% if form.publish %}checked{% endif %}> Đưa lên chợ ngay sau khi đăng</label>
+    <div class="actions">
+      <button class="btn btn-green" type="submit">Đăng sách</button>
+      <a class="btn btn-outline-green" href="{{ url_for('stall.view') }}">Hủy</a>
+    </div>
+  </form>
+
+  <div>
+    <div class="card">
+      <h2>Xem trước</h2>
+      <div class="book-card">
+        <div class="book-cover" id="pvCover">📚</div>
+        <div class="book-body">
+          <p class="book-title" id="pvName">Tên sách</p>
+          <p class="book-desc" id="pvDesc"></p>
+          <div class="book-price" id="pvPrice">0 ₫</div>
+          <div class="tags" id="pvTags"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:24px">
+      <h2>Quy định đăng sách</h2>
+      <ul class="rules">
+        <li>Mỗi người bán chỉ có một gian hàng.</li>
+        <li>Sách phải có ít nhất 1 thẻ.</li>
+        <li>Ảnh bìa (nếu có) phải qua kiểm duyệt: không chứa nội dung nhạy cảm.</li>
+        <li>Giá hợp lệ từ {{ "{:,}".format(min_price).replace(",", ".") }} đến {{ "{:,}".format(max_price).replace(",", ".") }} ₫.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const MIN = {{ min_price }}, MAX = {{ max_price }};
+const $ = id => document.getElementById(id);
+let tags = $("tags").value.split(",").map(t => t.trim().toLowerCase()).filter(Boolean);
+tags = [...new Set(tags)];
+
+function parsePrice(v){ v = v.replace(/[.,\s]/g, ""); return /^\d+$/.test(v) ? parseInt(v, 10) : null; }
+function fmt(n){ return n.toLocaleString("vi-VN"); }
+
+function renderTags(){
+  $("tagsBox").querySelectorAll(".chip").forEach(c => c.remove());
+  tags.forEach((t, i) => {
+    const c = document.createElement("span"); c.className = "chip";
+    c.textContent = "#" + t;
+    const x = document.createElement("button"); x.type = "button"; x.textContent = "×";
+    x.onclick = () => { tags.splice(i, 1); renderTags(); };
+    c.appendChild(x); $("tagsBox").insertBefore(c, $("tagInput"));
+  });
+  $("tags").value = tags.join(",");
+  $("pvTags").innerHTML = "";
+  tags.forEach(t => { const s = document.createElement("span"); s.className = "chip"; s.textContent = "#" + t; $("pvTags").appendChild(s); });
+}
+function addTag(){
+  $("tagInput").value.split(",").forEach(raw => {
+    const t = raw.trim().replace(/\s+/g, " ").toLowerCase();
+    if (t && !tags.includes(t)) tags.push(t);
+  });
+  $("tagInput").value = ""; renderTags(); $("f-tags").classList.remove("invalid");
+}
+$("tagInput").addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === ",") { e.preventDefault(); addTag(); }
+  else if (e.key === "Backspace" && !e.target.value && tags.length) { tags.pop(); renderTags(); }
+});
+$("tagInput").addEventListener("blur", addTag);
+
+function preview(){
+  $("pvName").textContent = $("name").value.trim() || "Tên sách";
+  $("pvDesc").textContent = $("desc").value.trim();
+  const p = parsePrice($("price").value);
+  $("pvPrice").textContent = (p === null ? 0 : fmt(p)) + " ₫";
+}
+["name", "desc", "price"].forEach(id => $(id).addEventListener("input", preview));
+$("price").addEventListener("blur", () => { const p = parsePrice($("price").value); if (p !== null) $("price").value = fmt(p); });
+
+const MAX_IMG = {{ max_image_mb }} * 1024 * 1024;
+function showImage(file){
+  const box = $("f-image"); box.classList.remove("invalid");
+  if (!file) return;
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) { $("imgErr").textContent = "Ảnh phải có định dạng JPG, PNG hoặc WEBP."; box.classList.add("invalid"); $("image").value = ""; return; }
+  if (file.size > MAX_IMG) { $("imgErr").textContent = "Ảnh tối đa {{ max_image_mb }} MB."; box.classList.add("invalid"); $("image").value = ""; return; }
+  $("dropText").textContent = "✓ " + file.name;
+  const img = document.createElement("img"); img.src = URL.createObjectURL(file);
+  $("pvCover").replaceChildren(img);
+}
+$("image").addEventListener("change", e => showImage(e.target.files[0]));
+const drop = $("drop");
+["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("drag"); }));
+["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("drag"); }));
+drop.addEventListener("drop", e => { if (e.dataTransfer.files[0]) { $("image").files = e.dataTransfer.files; showImage(e.dataTransfer.files[0]); } });
+
+$("bookForm").addEventListener("submit", e => {
+  addTag();
+  const p = parsePrice($("price").value);
+  const checks = { "f-name": !$("name").value.trim(), "f-price": p === null || p < MIN || p > MAX, "f-tags": tags.length === 0 };
+  let bad = false;
+  for (const [id, invalid] of Object.entries(checks)) { $(id).classList.toggle("invalid", invalid); bad ||= invalid; }
+  if (bad) e.preventDefault();   // server-side Verifier still re-checks everything
+});
+renderTags(); preview();
+</script>
+{% endblock %}

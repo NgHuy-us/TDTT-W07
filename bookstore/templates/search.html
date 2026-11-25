@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Tìm sách{% endblock %}
+{% block content %}
+<h2 class="section-title">Sách đang bán</h2>
+<p class="section-sub">Trang tìm kiếm (placeholder) — hiển thị các sách người bán đã đưa lên chợ.</p>
+<div class="books">{% for b in books %}{% include "_book_card.html" %}{% endfor %}</div>
+{% if not books %}<div class="empty">Chưa có sách nào trên chợ.</div>{% endif %}
+{% endblock %}

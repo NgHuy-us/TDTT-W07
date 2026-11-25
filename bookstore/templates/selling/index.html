@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Đăng bán sách{% endblock %}
+{% block content %}
+<div class="hero">
+  <div>
+    <h1>Bán sách cũ –<br><span>Dễ dàng, nhanh chóng</span></h1>
+    <p style="margin:14px 0 28px">Mở gian hàng của riêng bạn, đăng sách và đưa lên chợ chỉ trong vài phút.</p>
+    {% if g.seller %}
+      <a class="btn btn-gold" href="{{ url_for('stall.new_book') }}">Đăng sách mới</a>
+      <a class="btn btn-outline" href="{{ url_for('stall.view') }}">Vào gian hàng</a>
+    {% else %}
+      <a class="btn btn-gold" href="{{ url_for('security.register') }}">Mở gian hàng</a>
+      <a class="btn btn-outline" href="{{ url_for('security.login') }}">Vào gian hàng của tôi</a>
+    {% endif %}
+  </div>
+  <div class="hero-art">📚</div>
+</div>
+{% endblock %}
