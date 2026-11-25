@@ -1,0 +1,149 @@
+/* ===== Giao diện trang chủ web bán sách ===== */
+:root{
+  --green:#0E4A2F; --green-2:#0B3D27; --gold:#D4A62A; --gold-2:#E9C35A;
+  --cream:#F7F3EA; --gray:#F2F2F2; --text:#2B2B2B; --muted:#6b6b6b;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Montserrat',sans-serif;color:var(--text);background:#fff}
+a{color:inherit;text-decoration:none}
+.container{max-width:1200px;margin:0 auto;padding:0 16px}
+
+/* Thanh trên cùng */
+.topbar{background:var(--cream);font-size:14px;padding:10px 0}
+.topbar .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.topbar span+span{border-left:1px solid #ccc;margin-left:8px;padding-left:8px}
+
+/* Header */
+.header .container{display:flex;align-items:center;gap:32px;padding:18px 16px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-circle{width:84px;height:84px;border-radius:50%;background:var(--green);
+  border:3px solid var(--gold);display:grid;place-items:center;color:var(--gold);
+  font-weight:800;font-size:28px}
+.logo h1{color:var(--green);font-size:24px;letter-spacing:2px}
+.logo p{color:var(--gold);font-size:13px}
+.search{flex:1;display:flex;align-items:center;border:2px solid var(--gold);
+  border-radius:30px;padding:4px 4px 4px 18px}
+.search input{flex:1;border:none;outline:none;font:inherit;font-size:16px;padding:8px}
+.search button{background:var(--green);color:#fff;border:none;border-radius:24px;
+  padding:12px 28px;font:inherit;font-size:16px;cursor:pointer}
+.icons{display:flex;gap:12px}
+.icon-box{border:1px solid #ddd;border-radius:16px;padding:10px 20px;text-align:center;
+  font-size:13px;color:var(--muted);position:relative;cursor:pointer}
+.icon-box b{font-size:22px;display:block;color:var(--text)}
+.badge{position:absolute;top:6px;right:12px;background:var(--gold);color:var(--text);
+  border-radius:50%;width:20px;height:20px;font-size:12px;font-weight:700;display:grid;place-items:center}
+
+/* Menu */
+.nav{background:var(--green)}
+.nav .container{display:flex;align-items:center;gap:8px;padding:10px 16px}
+.btn-cat{background:var(--gold);color:var(--green);border:none;border-radius:14px;
+  padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.nav ul{display:flex;flex:1;list-style:none;justify-content:space-around}
+.nav li a{color:#fff;font-weight:600;text-transform:uppercase;padding:8px 6px}
+.nav li a.active,.nav li a:hover{color:var(--gold);border-bottom:2px solid var(--gold)}
+.menu-toggle{display:none;background:none;border:none;color:#fff;font-size:26px;cursor:pointer}
+
+/* Banner */
+.hero{background:var(--green);color:#fff;border-radius:12px;margin:28px auto;
+  display:flex;align-items:center;gap:32px;padding:48px}
+.hero h2{font-size:42px;font-weight:800;line-height:1.2}
+.hero h2 span,.gold{color:var(--gold-2)}
+.hero p{margin:18px 0 28px;font-size:18px;line-height:1.6;max-width:560px}
+.hero-img{flex:0 0 320px;height:260px;border-radius:12px;font-size:120px;
+  background:var(--green-2);display:grid;place-items:center}
+.btns{display:flex;gap:16px;flex-wrap:wrap}
+.btn{padding:16px 34px;border-radius:10px;font-weight:700;font-size:16px;cursor:pointer;font-family:inherit}
+.btn-gold{background:var(--gold);color:var(--green);border:2px solid var(--gold)}
+.btn-outline{background:transparent;color:#fff;border:2px solid #fff}
+.btn:hover{opacity:.9}
+
+/* Tiêu đề mục */
+section{margin:44px auto}
+.sec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.sec-head h3{color:var(--green);font-size:26px;font-weight:800;text-transform:uppercase}
+.sec-head a{color:var(--gold);font-weight:600}
+
+/* Danh mục */
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.cat{background:var(--gray);border:2px solid transparent;border-radius:12px;
+  padding:22px 10px;text-align:center;font-weight:600;transition:.2s}
+.cat div{font-size:36px;margin-bottom:8px}
+.cat:hover{border-color:var(--gold);transform:translateY(-3px)}
+
+/* Thẻ sách */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+
+/* Bố cục 2 cột: nội dung chính + cột Sách bán chạy */
+.layout{display:grid;grid-template-columns:1fr 340px;gap:32px;align-items:start}
+.layout section:first-child{margin-top:0}
+.sidebar{border:1px solid #e5e5e5;border-radius:8px;padding:20px;position:sticky;top:16px}
+.sidebar h3{color:var(--green);font-size:24px;font-weight:800;text-transform:uppercase;margin-bottom:18px}
+.side-item{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid #eee}
+.side-item:last-child{border-bottom:none}
+.side-cover{flex:0 0 90px;height:120px;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.side-item h4{color:var(--green);font-size:15px;font-weight:500;text-transform:uppercase;line-height:1.5;margin-bottom:10px}
+.side-item .price{font-size:20px}
+.book{transition:.2s}
+.book:hover{transform:translateY(-4px)}
+.cover{aspect-ratio:3/4;border-radius:8px;display:flex;align-items:flex-end;
+  padding:12px;color:#fff;font-weight:700;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.book h4{color:var(--green);font-size:15px;font-weight:600;text-transform:uppercase;
+  margin:12px 0 10px;line-height:1.4}
+.price{color:var(--gold);font-weight:800;font-size:20px}
+
+/* Khối thu mua */
+.buy-box{background:var(--green);color:#fff;border-radius:12px;padding:44px}
+.buy-box h3{font-size:36px;font-weight:800;margin-bottom:16px}
+.buy-box p{font-size:18px;line-height:1.7;max-width:760px;margin-bottom:28px}
+.buy-box .hours{margin-top:24px;font-size:17px}
+
+/* Tin tức */
+.news{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.news-card{border:1px solid #e5e5e5;border-radius:12px;overflow:hidden}
+.news-img{height:170px;background:var(--cream);display:grid;place-items:center;font-size:60px}
+.news-body{padding:18px}
+.news-body h4{color:var(--green);margin-bottom:8px;line-height:1.4}
+.news-body small{color:var(--muted)}
+.news-body a{display:block;margin-top:12px;color:var(--gold);font-weight:600}
+
+/* Footer */
+footer{background:var(--green);color:#fff;margin-top:60px;padding:48px 0 0}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px}
+footer h5{color:var(--gold);font-size:16px;margin-bottom:14px;text-transform:uppercase}
+footer li{list-style:none;margin-bottom:10px;opacity:.9}
+.copy{text-align:center;border-top:1px solid rgba(255,255,255,.2);margin-top:36px;padding:18px;font-size:14px}
+
+/* Nút nổi */
+.float{position:fixed;right:20px;bottom:120px;display:flex;flex-direction:column;gap:12px}
+.float a{width:50px;height:50px;border-radius:12px;display:grid;place-items:center;
+  color:#fff;font-weight:700;font-size:13px;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.f-map{background:#1E73E8;font-size:22px!important}
+.f-zalo{background:var(--gold)}
+
+/* Responsive */
+@media (max-width:992px){
+  .header .container{flex-wrap:wrap}
+  .search{order:3;flex-basis:100%}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:static}
+  .cats{grid-template-columns:repeat(3,1fr)}
+  .hero-img{display:none}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .topbar .right,.topbar span+span{display:none}
+  .menu-toggle{display:block}
+  .nav ul{display:none;flex-direction:column;position:absolute;left:0;right:0;top:100%;
+    background:var(--green);padding:10px 16px}
+  .nav ul.open{display:flex}
+  .nav .container{position:relative}
+  .nav li{padding:10px 0}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .news{grid-template-columns:1fr}
+  .hero,.buy-box{padding:28px}
+  .hero h2{font-size:30px}
+  .foot{grid-template-columns:1fr}
+  .logo-circle{width:60px;height:60px;font-size:20px}
+  .logo h1{font-size:18px}
+}
