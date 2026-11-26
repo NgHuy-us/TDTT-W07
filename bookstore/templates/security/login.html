@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Đăng nhập{% endblock %}
+{% block content %}
+<div class="card auth">
+  <h2>Xác thực người bán</h2>
+  <p class="section-sub">Nhập mật khẩu để vào gian hàng của bạn.</p>
+  <form method="post">
+    <div class="field"><label>Tên đăng nhập</label><input name="username" required></div>
+    <div class="field"><label>Mật khẩu</label><input type="password" name="password" required></div>
+    <button class="btn btn-green" style="width:100%">Vào gian hàng</button>
+  </form>
+  <p style="text-align:center;margin-top:20px">Chưa có gian hàng? <a href="{{ url_for('security.register') }}"><b>Mở gian hàng</b></a></p>
+</div>
+{% endblock %}
