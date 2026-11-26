@@ -94,6 +94,39 @@
   </section>
 
   <!-- COMMIT 2: thêm phần đánh giá sách ở đây -->
+  <section class="review-section" id="reviews">
+    <div class="sec-head"><h3>Đánh giá sách</h3></div>
+
+    <form id="review-form" class="review-form" onsubmit="return false">
+      <label>Chọn sách
+        <select id="review-book">
+          <option value="b1">Truyện Kiều (bản chú giải)</option>
+          <option value="b2">Tuổi thơ dữ dội</option>
+          <option value="b3">Vang bóng một thời</option>
+          <option value="b4">Nỗi buồn chiến tranh</option>
+          <option value="b5">Đất rừng phương Nam</option>
+        </select>
+      </label>
+      <label>Tên của bạn
+        <input type="text" id="review-name" placeholder="Ví dụ: Nguyễn Văn A">
+      </label>
+      <label>Số sao
+        <select id="review-stars">
+          <option value="5">5 sao - Rất hay</option>
+          <option value="4">4 sao - Hay</option>
+          <option value="3">3 sao - Bình thường</option>
+          <option value="2">2 sao - Chưa hay</option>
+          <option value="1">1 sao - Không hay</option>
+        </select>
+      </label>
+      <label>Nhận xét
+        <textarea id="review-comment" rows="3" placeholder="Bạn thấy cuốn sách này thế nào?"></textarea>
+      </label>
+      <button type="submit" class="btn btn-gold">Gửi đánh giá</button>
+    </form>
+
+    <div id="review-list" class="review-list"></div>
+  </section>
 
 </main>
 
