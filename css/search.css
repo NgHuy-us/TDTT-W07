@@ -1,0 +1,6 @@
+/* Giao diện khu vực kết quả tìm kiếm (dùng lại class .grid, .book, .price của style.css) */
+#search-results { margin-bottom: 24px; padding: 16px; border: 1px solid #e3d7c3; border-radius: 8px; background: #fffaf0; }
+#search-results[hidden] { display: none; }
+.search-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 8px 0 16px; }
+.search-bar select, .search-bar button { padding: 6px 10px; border: 1px solid #ccb98f; border-radius: 4px; background: #fff; cursor: pointer; font: inherit; }
+.search-empty { padding: 16px 0; color: #7a5c3e; }

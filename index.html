@@ -7,6 +7,7 @@
 <title>SÁCH CỦA BẠN - Trang chủ</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/search.css">
 </head>
 <body>
 
@@ -25,8 +26,8 @@
       <div class="logo-circle">S</div>
       <div><h1>SÁCH CỦA BẠN</h1><p>Giữ gìn tri thức - Kết nối giá trị</p></div>
     </a>
-    <form class="search" onsubmit="return false">
-      🔍 <input type="text" placeholder="Bạn tìm sách gì?">
+    <form class="search" id="search-form">
+      🔍 <input type="text" id="search-input" placeholder="Bạn tìm sách gì?">
       <button>Tìm kiếm</button>
     </form>
     <div class="icons">
@@ -74,6 +75,22 @@
 
   <div class="layout">
   <div class="main-col">
+
+<!-- Kết quả tìm kiếm (ẩn cho đến khi tìm) -->
+  <section id="search-results" hidden>
+    <div class="sec-head"><h3>Kết quả tìm kiếm</h3></div>
+    <div class="search-bar">
+      <span id="search-info"></span>
+      <select id="search-price" aria-label="Lọc theo giá">
+        <option value="">Mọi mức giá</option>
+        <option value="-200000">Dưới 200.000 đ</option>
+        <option value="200000-1000000">200.000 – 1.000.000 đ</option>
+        <option value="1000000-">Trên 1.000.000 đ</option>
+      </select>
+      <button type="button" id="search-clear">Xóa tìm kiếm</button>
+    </div>
+    <div class="grid" id="search-grid"></div>
+  </section>
 
   <!-- 5. Danh mục -->
   <section>
@@ -237,5 +254,6 @@
 </div>
 
 <script src="js/main.js"></script>
+<script src="js/search.js"></script>
 </body>
 </html>
