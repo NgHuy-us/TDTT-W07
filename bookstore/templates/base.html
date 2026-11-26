@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Sách Của Bạn{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="topbar"><div class="container">
+    <div>✓ Hỗ trợ 24/24 <span class="sep"></span> Mua sách cũ với giá cao tại nhà</div>
+    <div>📍 Địa chỉ cửa hàng của bạn</div>
+  </div></div>
+
+  <header class="header"><div class="container">
+    <a class="logo" href="{{ url_for('pages.home') }}">
+      <div class="logo-circle">S</div>
+      <div><div class="logo-name">SÁCH CỦA BẠN</div><div class="logo-slogan">Giữ gìn tri thức - Kết nối giá trị</div></div>
+    </a>
+    <form class="searchbar" action="{{ url_for('pages.search') }}">
+      🔍&nbsp;<input name="q" placeholder="Bạn tìm sách gì?">
+      <button class="btn-pill">Tìm kiếm</button>
+    </form>
+    {% if g.seller %}
+      <a class="header-box" href="{{ url_for('stall.view') }}"><span class="icon">🏪</span>{{ g.seller.username }}</a>
+    {% else %}
+      <a class="header-box" href="{{ url_for('security.login') }}"><span class="icon">👤</span>Đăng nhập</a>
+    {% endif %}
+    <div class="header-box"><span class="badge">0</span><span class="icon">🛍️</span>Giỏ hàng</div>
+  </div></header>
+
+  <nav class="mainnav"><div class="container">
+    <a class="btn-cat" href="#">☰ DANH MỤC ▾</a>
+    {% set ep = request.endpoint or '' %}
+    <a class="link {% if ep == 'pages.home' %}active{% endif %}" href="{{ url_for('pages.home') }}">TRANG CHỦ</a>
+    <a class="link" href="#">GIỚI THIỆU</a>
+    <a class="link {% if ep.startswith(('selling','stall','security')) %}active{% endif %}" href="{{ url_for('selling.index') }}">ĐĂNG BÁN SÁCH</a>
+    <a class="link {% if ep == 'pages.search' %}active{% endif %}" href="{{ url_for('pages.search') }}">TÌM SÁCH</a>
+    <a class="link" href="#">LIÊN HỆ</a>
+  </div></nav>
+
+  <main><div class="container">
+    {% for category, msg in get_flashed_messages(with_categories=true) %}
+      <div class="flash {{ category }}">{{ msg }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </div></main>
+
+  <footer class="footer">© Sách Của Bạn — Giữ gìn tri thức - Kết nối giá trị</footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
