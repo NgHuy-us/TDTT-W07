@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SÁCH CỦA BẠN - Đề cử &amp; Đánh giá</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/recommend.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <div><span>✓ Hỗ trợ 24/24</span><span>Mua sách cũ với giá cao tại nhà</span></div>
+    <div class="right">📍 Địa chỉ cửa hàng của bạn</div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container">
+    <a href="index.html" class="logo">
+      <div class="logo-circle">S</div>
+      <div><h1>SÁCH CỦA BẠN</h1><p>Giữ gìn tri thức - Kết nối giá trị</p></div>
+    </a>
+    <form class="search" onsubmit="return false">
+      🔍 <input type="text" placeholder="Bạn tìm sách gì?">
+      <button>Tìm kiếm</button>
+    </form>
+    <div class="icons">
+      <div class="icon-box"><b>👤</b>Đăng nhập</div>
+      <div class="icon-box"><b>🛍️</b>Giỏ hàng<span class="badge" id="cart">0</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="container">
+    <button class="btn-cat">☰ DANH MỤC ▾</button>
+    <button class="menu-toggle" id="menu-toggle">☰</button>
+    <ul id="menu">
+      <li><a href="index.html">Trang chủ</a></li>
+      <li><a href="#">Giới thiệu</a></li>
+      <li><a href="#">Thu mua sách cũ</a></li>
+      <li><a href="#">Tin về sách</a></li>
+      <li><a href="#">Liên hệ</a></li>
+      <li><a href="recommend.html" class="active">Đề cử &amp; Đánh giá</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="container">
+
+  <section>
+    <div class="sec-head"><h3>Sách đề cử</h3></div>
+    <div class="grid">
+
+      <div class="book">
+        <div class="cover" style="background:#7a5c3e">Truyện Kiều (bản chú giải)</div>
+        <h4>Truyện Kiều (bản chú giải) - Nguyễn Du</h4>
+        <div class="price">250.000 đ</div>
+        <div class="rating" data-rating-for="b1">Chưa có đánh giá</div>
+      </div>
+
+      <div class="book">
+        <div class="cover" style="background:#2f5d50">Tuổi thơ dữ dội</div>
+        <h4>Tuổi thơ dữ dội - Phùng Quán</h4>
+        <div class="price">180.000 đ</div>
+        <div class="rating" data-rating-for="b2">Chưa có đánh giá</div>
+      </div>
+
+      <div class="book">
+        <div class="cover" style="background:#8a3b2e">Vang bóng một thời</div>
+        <h4>Vang bóng một thời - Nguyễn Tuân</h4>
+        <div class="price">320.000 đ</div>
+        <div class="rating" data-rating-for="b3">Chưa có đánh giá</div>
+      </div>
+
+      <div class="book">
+        <div class="cover" style="background:#3e4a6b">Nỗi buồn chiến tranh</div>
+        <h4>Nỗi buồn chiến tranh - Bảo Ninh</h4>
+        <div class="price">210.000 đ</div>
+        <div class="rating" data-rating-for="b4">Chưa có đánh giá</div>
+      </div>
+
+      <div class="book">
+        <div class="cover" style="background:#6b5a2e">Đất rừng phương Nam</div>
+        <h4>Đất rừng phương Nam - Đoàn Giỏi</h4>
+        <div class="price">150.000 đ</div>
+        <div class="rating" data-rating-for="b5">Chưa có đánh giá</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="review-section" id="reviews">
+    <div class="sec-head"><h3>Đánh giá sách</h3></div>
+
+    <form id="review-form" class="review-form" onsubmit="return false">
+      <label>Chọn sách
+        <select id="review-book">
+          <option value="b1">Truyện Kiều (bản chú giải)</option>
+          <option value="b2">Tuổi thơ dữ dội</option>
+          <option value="b3">Vang bóng một thời</option>
+          <option value="b4">Nỗi buồn chiến tranh</option>
+          <option value="b5">Đất rừng phương Nam</option>
+        </select>
+      </label>
+      <label>Tên của bạn
+        <input type="text" id="review-name" placeholder="Ví dụ: Nguyễn Văn A">
+      </label>
+      <label>Số sao
+        <select id="review-stars">
+          <option value="5">5 sao - Rất hay</option>
+          <option value="4">4 sao - Hay</option>
+          <option value="3">3 sao - Bình thường</option>
+          <option value="2">2 sao - Chưa hay</option>
+          <option value="1">1 sao - Không hay</option>
+        </select>
+      </label>
+      <label>Nhận xét
+        <textarea id="review-comment" rows="3" placeholder="Bạn thấy cuốn sách này thế nào?"></textarea>
+      </label>
+      <button type="submit" class="btn btn-gold">Gửi đánh giá</button>
+    </form>
+
+    <div id="review-list" class="review-list"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container foot">
+    <div><h5>SÁCH CỦA BẠN</h5><p style="opacity:.9;line-height:1.6">Giữ gìn tri thức - Kết nối giá trị</p></div>
+    <div><h5>Về chúng tôi</h5><ul><li>Giới thiệu</li><li>Tin về sách</li><li>Tuyển dụng</li></ul></div>
+    <div><h5>Chính sách</h5><ul><li>Đổi trả</li><li>Vận chuyển</li><li>Bảo mật</li></ul></div>
+    <div><h5>Liên hệ</h5><ul><li>📍 Địa chỉ cửa hàng của bạn</li><li>🕗 8h00 đến 21h00</li><li>Facebook · Zalo</li></ul></div>
+  </div>
+  <div class="copy">© 2026 SÁCH CỦA BẠN. All rights reserved.</div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/recommend.js"></script>
+
+</body>
+</html>
