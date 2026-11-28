@@ -479,6 +479,7 @@ def checkout():
 @buyer.route("/dat-hang-thanh-cong")
 def success():
     order = session.get("last_order")
+    
     if not order:
         return redirect(url_for("buyer.shop"))
     return page(SUCCESS_PAGE, order=order)
