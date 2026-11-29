@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SÁCH CỦA BẠN - Sách</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <div><span>✓ Hỗ trợ 24/24</span><span>Mua sách cũ với giá cao tại nhà</span></div>
+    <div class="right">📍 Địa chỉ cửa hàng của bạn</div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container">
+    <a href="index.html" class="logo">
+      <div class="logo-circle">S</div>
+      <div><h1>SÁCH CỦA BẠN</h1><p>Giữ gìn tri thức - Kết nối giá trị</p></div>
+    </a>
+    <form class="search" action="books.html" method="get">
+      🔍 <input type="text" name="q" placeholder="Bạn tìm sách gì?">
+      <button>Tìm kiếm</button>
+    </form>
+    <div class="icons">
+      <a class="icon-box" href="sell.html"><b>✍️</b>Đăng bán</a>
+      <a class="icon-box" href="cart.html"><b>🛍️</b>Giỏ hàng<span class="badge" id="cart">0</span></a>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="container">
+    <button class="btn-cat">☰ DANH MỤC ▾</button>
+    <button class="menu-toggle" id="menu-toggle">☰</button>
+    <ul id="menu">
+      <li><a href="index.html">Trang chủ</a></li>
+      <li><a href="books.html" class="active">Sách</a></li>
+      <li><a href="sell.html">Đăng bán</a></li>
+      <li><a href="recommend.html">Đề cử &amp; Đánh giá</a></li>
+      <li><a href="chat.html">Tin nhắn</a></li>
+      <li><a href="about.html">Giới thiệu &amp; Liên hệ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="container">
+
+  <section>
+    <div class="sec-head"><h3>Tất cả sách</h3></div>
+    <form class="toolbar" id="filter-form" onsubmit="return false">
+      <input type="text" id="f-keyword" placeholder="Tên sách hoặc tác giả">
+      <select id="f-category"><option value="">Mọi thể loại</option><option>Văn học</option><option>Lịch sử</option><option>Truyện tranh</option><option>Sách hiếm</option><option>Có chữ ký</option><option>Ngoại văn</option></select>
+      <select id="f-price">
+        <option value="">Mọi mức giá</option>
+        <option value="-200000">Dưới 200.000 đ</option>
+        <option value="200000-1000000">200.000 – 1.000.000 đ</option>
+        <option value="1000000-">Trên 1.000.000 đ</option>
+      </select>
+      <select id="f-sort">
+        <option value="">Sắp xếp mặc định</option>
+        <option value="asc">Giá tăng dần</option>
+        <option value="desc">Giá giảm dần</option>
+      </select>
+      <button type="button" class="btn-small" id="f-reset">Xóa bộ lọc</button>
+    </form>
+    <p id="book-info" class="info"></p>
+    <div class="grid" id="book-grid"></div>
+  </section>
+
+  <dialog id="book-dialog">
+    <h3 id="d-title"></h3>
+    <p id="d-meta" class="info"></p>
+    <p id="d-desc"></p>
+    <div class="price" id="d-price"></div>
+    <div class="dialog-btns">
+      <button class="btn-small" id="d-add">Thêm vào giỏ</button>
+      <button class="btn-small primary" id="d-buy">Mua ngay</button>
+      <button class="btn-small" id="d-close">Đóng</button>
+    </div>
+  </dialog>
+
+</main>
+
+<footer>
+  <div class="container foot">
+    <div><h5>SÁCH CỦA BẠN</h5><p style="opacity:.9;line-height:1.6">Giữ gìn tri thức - Kết nối giá trị</p></div>
+    <div><h5>Về chúng tôi</h5><ul><li><a href="about.html">Giới thiệu</a></li><li><a href="about.html#news">Tin về sách</a></li></ul></div>
+    <div><h5>Mua bán</h5><ul><li><a href="books.html">Sách</a></li><li><a href="cart.html">Giỏ hàng</a></li><li><a href="sell.html">Đăng bán</a></li></ul></div>
+    <div><h5>Liên hệ</h5><ul><li>📍 Địa chỉ cửa hàng của bạn</li><li>🕗 8h00 đến 21h00</li><li>Facebook · Zalo</li></ul></div>
+  </div>
+  <div class="copy">© 2026 SÁCH CỦA BẠN. All rights reserved.</div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/books.js"></script>
+</body>
+</html>
