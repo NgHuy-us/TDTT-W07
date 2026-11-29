@@ -50,6 +50,6 @@ python search_books.py "nha gia kim"   # tìm sách bằng dòng lệnh
 | `tests/` | Test cho module người bán |
 
 ## Links
-- GitHub Pages: (điền link sau khi deploy)
+- GitHub Pages: https://nghuy-us.github.io/TDTT-W07/index.html
 - Báo cáo: [docs/REPORT.md](docs/REPORT.md)
 - Nhật ký thay đổi: [CHANGELOG.md](CHANGELOG.md)
