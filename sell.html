@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SÁCH CỦA BẠN - Đăng bán sách</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <div><span>✓ Hỗ trợ 24/24</span><span>Mua sách cũ với giá cao tại nhà</span></div>
+    <div class="right">📍 Địa chỉ cửa hàng của bạn</div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container">
+    <a href="index.html" class="logo">
+      <div class="logo-circle">S</div>
+      <div><h1>SÁCH CỦA BẠN</h1><p>Giữ gìn tri thức - Kết nối giá trị</p></div>
+    </a>
+    <form class="search" action="books.html" method="get">
+      🔍 <input type="text" name="q" placeholder="Bạn tìm sách gì?">
+      <button>Tìm kiếm</button>
+    </form>
+    <div class="icons">
+      <a class="icon-box" href="sell.html"><b>✍️</b>Đăng bán</a>
+      <a class="icon-box" href="cart.html"><b>🛍️</b>Giỏ hàng<span class="badge" id="cart">0</span></a>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="container">
+    <button class="btn-cat">☰ DANH MỤC ▾</button>
+    <button class="menu-toggle" id="menu-toggle">☰</button>
+    <ul id="menu">
+      <li><a href="index.html">Trang chủ</a></li>
+      <li><a href="books.html">Sách</a></li>
+      <li><a href="sell.html" class="active">Đăng bán</a></li>
+      <li><a href="recommend.html">Đề cử &amp; Đánh giá</a></li>
+      <li><a href="chat.html">Tin nhắn</a></li>
+      <li><a href="about.html">Giới thiệu &amp; Liên hệ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="container">
+
+  <section>
+    <div class="sec-head"><h3>Đăng bán sách</h3></div>
+    <p class="info">Đăng sách vào gian hàng của bạn, kiểm tra thông tin rồi bấm "Đưa lên chợ" để sách xuất hiện ở trang Sách và kết quả tìm kiếm.
+      (Bản demo: dữ liệu lưu trong trình duyệt của bạn.)</p>
+    <form id="sell-form" class="form-grid" novalidate>
+      <label>Tên sách * <input type="text" id="s-name" maxlength="200"></label>
+      <label>Tác giả <input type="text" id="s-author" maxlength="100"></label>
+      <label>Thể loại
+        <select id="s-category"><option>Văn học</option><option>Lịch sử</option><option>Truyện tranh</option><option>Sách hiếm</option><option>Có chữ ký</option><option>Ngoại văn</option></select>
+      </label>
+      <label>Giá (VND) * <input type="text" id="s-price" inputmode="numeric" placeholder="120000"></label>
+      <label class="wide">Thẻ (cách nhau bởi dấu phẩy, ít nhất 1) * <input type="text" id="s-tags" placeholder="tiểu thuyết, kinh điển"></label>
+      <label class="wide">Mô tả <textarea id="s-desc" rows="3" maxlength="2000"></textarea></label>
+      <label class="inline wide"><input type="checkbox" id="s-publish"> Đưa lên chợ ngay sau khi đăng</label>
+      <ul id="s-errors" class="errors wide" hidden></ul>
+      <button type="submit" class="btn btn-gold wide">Đăng sách</button>
+    </form>
+  </section>
+
+  <section>
+    <div class="sec-head"><h3>Gian hàng của tôi</h3></div>
+    <div id="stall-empty" class="info" hidden>Gian hàng chưa có sách nào.</div>
+    <table class="cart-table" id="stall-table" hidden>
+      <thead><tr><th>Sách</th><th>Giá</th><th>Thẻ</th><th>Trạng thái</th><th></th></tr></thead>
+      <tbody id="stall-rows"></tbody>
+    </table>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container foot">
+    <div><h5>SÁCH CỦA BẠN</h5><p style="opacity:.9;line-height:1.6">Giữ gìn tri thức - Kết nối giá trị</p></div>
+    <div><h5>Về chúng tôi</h5><ul><li><a href="about.html">Giới thiệu</a></li><li><a href="about.html#news">Tin về sách</a></li></ul></div>
+    <div><h5>Mua bán</h5><ul><li><a href="books.html">Sách</a></li><li><a href="cart.html">Giỏ hàng</a></li><li><a href="sell.html">Đăng bán</a></li></ul></div>
+    <div><h5>Liên hệ</h5><ul><li>📍 Địa chỉ cửa hàng của bạn</li><li>🕗 8h00 đến 21h00</li><li>Facebook · Zalo</li></ul></div>
+  </div>
+  <div class="copy">© 2026 SÁCH CỦA BẠN. All rights reserved.</div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/sell.js"></script>
+</body>
+</html>

@@ -19,6 +19,16 @@ var conversations = {
   }
 };
 
+// Nếu đã có tin nhắn lưu trong trình duyệt thì dùng lại (để tải lại trang không mất tin)
+try {
+  var saved = JSON.parse(localStorage.getItem("chatConversations"));
+  if (saved && saved.minh && saved.lan) conversations = saved;
+} catch (e) { /* bỏ qua */ }
+
+function saveConversations() {
+  try { localStorage.setItem("chatConversations", JSON.stringify(conversations)); } catch (e) { /* bỏ qua */ }
+}
+
 var current = "minh";
 var messagesBox = document.getElementById("messages");
 var input = document.getElementById("msg-input");
@@ -43,6 +53,7 @@ function sendMessage() {
   var text = input.value.trim();
   if (text === "") return;
   conversations[current].messages.push({ from: "me", text: text });
+  saveConversations();
   input.value = "";
   render();
 }

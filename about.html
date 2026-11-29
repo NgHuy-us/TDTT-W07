@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SÁCH CỦA BẠN - Giới thiệu &amp; Liên hệ</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <div><span>✓ Hỗ trợ 24/24</span><span>Mua sách cũ với giá cao tại nhà</span></div>
+    <div class="right">📍 Địa chỉ cửa hàng của bạn</div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container">
+    <a href="index.html" class="logo">
+      <div class="logo-circle">S</div>
+      <div><h1>SÁCH CỦA BẠN</h1><p>Giữ gìn tri thức - Kết nối giá trị</p></div>
+    </a>
+    <form class="search" action="books.html" method="get">
+      🔍 <input type="text" name="q" placeholder="Bạn tìm sách gì?">
+      <button>Tìm kiếm</button>
+    </form>
+    <div class="icons">
+      <a class="icon-box" href="sell.html"><b>✍️</b>Đăng bán</a>
+      <a class="icon-box" href="cart.html"><b>🛍️</b>Giỏ hàng<span class="badge" id="cart">0</span></a>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="container">
+    <button class="btn-cat">☰ DANH MỤC ▾</button>
+    <button class="menu-toggle" id="menu-toggle">☰</button>
+    <ul id="menu">
+      <li><a href="index.html">Trang chủ</a></li>
+      <li><a href="books.html">Sách</a></li>
+      <li><a href="sell.html">Đăng bán</a></li>
+      <li><a href="recommend.html">Đề cử &amp; Đánh giá</a></li>
+      <li><a href="chat.html">Tin nhắn</a></li>
+      <li><a href="about.html" class="active">Giới thiệu &amp; Liên hệ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="container">
+
+  <section id="about">
+    <div class="sec-head"><h3>Giới thiệu</h3></div>
+    <p class="text-block"><b>SÁCH CỦA BẠN</b> là cửa hàng sách cũ, sách hiếm và sách có chữ ký tác giả.
+      Chúng tôi tuyển chọn, bảo quản cẩn thận và kết nối người bán với người mua yêu sách.
+      Khẩu hiệu của chúng tôi: <i>Giữ gìn tri thức – Kết nối giá trị</i>.</p>
+    <ul class="text-block bullets">
+      <li><b>Mua sách:</b> xem, tìm kiếm, lọc theo thể loại và giá, thêm vào giỏ hàng và đặt hàng.</li>
+      <li><b>Bán sách:</b> đăng sách vào gian hàng, kiểm tra thông tin hợp lệ rồi đưa lên chợ.</li>
+      <li><b>Đề cử &amp; đánh giá:</b> chấm sao và nhận xét các cuốn sách.</li>
+      <li><b>Tin nhắn:</b> trao đổi giữa người mua và người bán.</li>
+    </ul>
+  </section>
+
+  <section id="news">
+    <div class="sec-head"><h3>Tin về sách</h3></div>
+    <div class="news">
+      <div class="news-card"><div class="news-img">📰</div><div class="news-body"><h4>Cách bảo quản sách cũ không bị ố vàng</h4><small>Thứ Hai, 16/11/2026</small>
+        <p class="news-text">Để sách ở nơi khô ráo, tránh ánh nắng trực tiếp, dùng túi chống ẩm và lau bụi định kỳ bằng khăn khô mềm.</p></div></div>
+      <div class="news-card"><div class="news-img">📰</div><div class="news-body"><h4>5 cuốn sách hiếm đáng sưu tầm năm nay</h4><small>Thứ Năm, 12/11/2026</small>
+        <p class="news-text">Bản in đầu, bản có chữ ký và bản đặc biệt giới hạn thường tăng giá trị theo thời gian nếu được giữ gìn tốt.</p></div></div>
+      <div class="news-card"><div class="news-img">📰</div><div class="news-body"><h4>Hành trình một cuốn sách cũ tìm chủ mới</h4><small>Chủ Nhật, 08/11/2026</small>
+        <p class="news-text">Từ tủ sách gia đình đến tay một người đọc mới: câu chuyện của những cuốn sách được trao đổi qua cửa hàng.</p></div></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="sec-head"><h3>Liên hệ</h3></div>
+    <div class="contact-grid">
+      <div class="text-block">
+        <p>📍 Địa chỉ cửa hàng của bạn</p>
+        <p>🕗 Mở cửa 8h00 đến 21h00 hằng ngày</p>
+        <p>💬 Facebook · Zalo</p>
+      </div>
+      <form id="contact-form" class="form-grid" novalidate>
+        <label>Họ tên <input type="text" id="m-name"></label>
+        <label>Email <input type="email" id="m-email"></label>
+        <label class="wide">Nội dung <textarea id="m-msg" rows="3"></textarea></label>
+        <ul id="m-errors" class="errors wide" hidden></ul>
+        <p id="m-ok" class="ok wide" hidden>Cảm ơn bạn! Chúng tôi đã nhận được tin nhắn.</p>
+        <button type="submit" class="btn btn-gold wide">Gửi liên hệ</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container foot">
+    <div><h5>SÁCH CỦA BẠN</h5><p style="opacity:.9;line-height:1.6">Giữ gìn tri thức - Kết nối giá trị</p></div>
+    <div><h5>Về chúng tôi</h5><ul><li><a href="about.html">Giới thiệu</a></li><li><a href="about.html#news">Tin về sách</a></li></ul></div>
+    <div><h5>Mua bán</h5><ul><li><a href="books.html">Sách</a></li><li><a href="cart.html">Giỏ hàng</a></li><li><a href="sell.html">Đăng bán</a></li></ul></div>
+    <div><h5>Liên hệ</h5><ul><li>📍 Địa chỉ cửa hàng của bạn</li><li>🕗 8h00 đến 21h00</li><li>Facebook · Zalo</li></ul></div>
+  </div>
+  <div class="copy">© 2026 SÁCH CỦA BẠN. All rights reserved.</div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/about.js"></script>
+</body>
+</html>
