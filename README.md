@@ -1,35 +1,55 @@
-# Book posting page
+# SÁCH CỦA BẠN – Website bán sách cũ
 
-Part of the book selling website: lets a seller post books to their stall
-and send them to the market. Home and Search pages are placeholders.
+Website bán sách cũ, sách hiếm, sách có chữ ký. Bài tập nhóm môn Git & GitHub (W07).
 
-## Flow (from `Book_posting_page.drawio`)
-User → Book selling page → **Security** (asks for password, stored hashed)
-→ **Seller stall** → post book (name, description, price, tags)
-→ **Verifier** (valid name? valid price? ≥1 tag?) → stall
-→ "Add to market" → shown on the Searching page.
+## Team Members
+| Thành viên | Phần phụ trách |
+|---|---|
+| Đỗ Cao Gia Huy | Người bán: đăng sách |
+| Ngũ Hoàng Cường | Trò chuyện giữa người mua và người bán |
+| Nguyễn Gia Huy | Tìm kiếm sách |
+| Võ Văn Vọng | Trang chủ, giao diện web |
+| Nguyễn Minh Trí | Đề củ, đánh giá |
+| Võ Trần Thái Sơn | Người mua: Lựa chọn sách, Thanh toán, Giỏ hàng |
 
-## Rules
-- Each seller has exactly one stall (`stall.seller_id` is UNIQUE).
-- Every book has at least 1 tag.
-- Price must be a whole number from 1,000 to 10,000,000 VND.
-- Cover image (optional) must pass the Image Verifier: JPG/PNG/WEBP, ≤ 5 MB,
-  200–6000 px, and no sensitive (nude) content — checked offline with NudeNet.
-  If the detector can't run, the upload is rejected (fail closed).
+## Features
+- **Trang chủ** (`index.html`): banner, danh mục, sách nổi bật, sách bán chạy, tìm kiếm ngay trên trang.
+- **Sách** (`books.html`): tìm theo tên/tác giả (không phân biệt dấu), lọc thể loại và giá, sắp xếp, xem chi tiết, thêm vào giỏ.
+- **Giỏ hàng & thanh toán** (`cart.html`): đổi số lượng, tính phí giao hàng (miễn phí từ 500.000 đ), kiểm tra thông tin, đặt hàng.
+- **Đăng bán** (`sell.html`): đăng sách, kiểm tra hợp lệ (tên, giá 1.000–10.000.000, ≥ 1 thẻ), gian hàng, đưa lên/gỡ khỏi chợ.
+- **Đề cử & Đánh giá** (`recommend.html`): chấm sao và nhận xét.
+- **Tin nhắn** (`chat.html`): trò chuyện giữa người mua và người bán (giả lập).
+- **Giới thiệu & Liên hệ** (`about.html`): giới thiệu, tin về sách, form liên hệ.
+
+Dữ liệu (giỏ hàng, sách đăng bán, đánh giá, tin nhắn, đơn hàng) được lưu trong `localStorage` của trình duyệt, không cần server.
+
+## Technologies
+HTML, CSS, JavaScript thuần (không framework), Git & GitHub, GitHub Pages.
+Ngoài ra repo có bản Python/Flask (`app.py`, `buyer.py`, `bookstore/`, `search_books.py`) để chạy thử trên máy, không dùng cho GitHub Pages.
 
 ## Run
+Website tĩnh: mở `index.html` bằng trình duyệt, hoặc `python -m http.server` rồi vào http://localhost:8000.
+
+Bản Flask (tùy chọn):
 ```bash
-pip install -r requirements.txt
-python run.py          # http://127.0.0.1:5000/sell/
-python -m pytest       # run tests
+pip install -r bookstore/requirements.txt
+python app.py      # trang chủ + mua sách: http://127.0.0.1:5000/sach
+python run.py      # module người bán:     http://127.0.0.1:5000/sell/
+python -m pytest   # chạy test
+python search_books.py "nha gia kim"   # tìm sách bằng dòng lệnh
 ```
 
 ## Structure
-| File | Role |
+| Đường dẫn | Vai trò |
 |---|---|
-| `bookstore/security.py` | register / login, password hashing, `login_required` |
-| `bookstore/stall.py` | seller stall, post book, add/remove from market |
-| `bookstore/verifier.py` | book validation rules |
-| `bookstore/image_verifier.py` | cover image checks, sensitive-content filter |
-| `bookstore/books.py` | book storage queries |
-| `bookstore/pages.py` | placeholder Home & Search pages |
+| `*.html` | 7 trang của website |
+| `js/data.js` | Dữ liệu sách, tìm kiếm, giỏ hàng dùng chung |
+| `js/search.js`, `books.js`, `cart.js`, `sell.js`, `about.js`, `recommend.js`, `chat.js` | Mã riêng từng trang |
+| `css/` | Giao diện |
+| `bookstore/`, `app.py`, `buyer.py` | Bản Flask (đăng nhập, kiểm tra ảnh, giỏ hàng phía server) |
+| `tests/` | Test cho module người bán |
+
+## Links
+- GitHub Pages: (điền link sau khi deploy)
+- Báo cáo: [docs/REPORT.md](docs/REPORT.md)
+- Nhật ký thay đổi: [CHANGELOG.md](CHANGELOG.md)
