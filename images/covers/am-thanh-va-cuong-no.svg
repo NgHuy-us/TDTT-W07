@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a5c3e"/><stop offset="1" stop-color="#1b1b1b" stop-opacity=".55"/></linearGradient>
+<style>.t{font:800 22px Montserrat,Arial,sans-serif;fill:#F5E6B8;text-anchor:middle}.a{font:500 17px Montserrat,Arial,sans-serif;fill:#fff;text-anchor:middle;opacity:.9}</style></defs>
+<rect width="300" height="400" fill="#7a5c3e"/><rect width="300" height="400" fill="url(#g)"/>
+<rect x="0" y="0" width="16" height="400" fill="#000" opacity=".18"/>
+<rect x="30" y="24" width="252" height="352" fill="none" stroke="#D4A62A" stroke-width="3"/>
+<rect x="38" y="32" width="236" height="336" fill="none" stroke="#D4A62A" stroke-width="1"/>
+<path d="M126 70 L156 60 L186 70 M126 330 L156 340 L186 330" stroke="#D4A62A" stroke-width="2" fill="none"/>
+<circle cx="156" cy="60" r="4" fill="#D4A62A"/><circle cx="156" cy="340" r="4" fill="#D4A62A"/>
+<g transform="translate(6,0)"><text x="150" y="151" class="t">ÂM THANH VÀ</text><text x="150" y="189" class="t">CUỒNG NỘ</text></g>
+<line x1="116" y1="217" x2="196" y2="217" stroke="#D4A62A" stroke-width="2"/>
+<text x="156" y="249" class="a">William Faulkner</text>
+</svg>

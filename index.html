@@ -7,8 +7,6 @@
 <title>SÁCH CỦA BẠN - Trang chủ</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/pages.css">
-<link rel="stylesheet" href="css/search.css">
 </head>
 <body>
 
@@ -27,13 +25,13 @@
       <div class="logo-circle">S</div>
       <div><h1>SÁCH CỦA BẠN</h1><p>Giữ gìn tri thức - Kết nối giá trị</p></div>
     </a>
-    <form class="search" id="search-form">
-      🔍 <input type="text" id="search-input" placeholder="Bạn tìm sách gì?">
+    <form class="search" onsubmit="return false">
+      🔍 <input type="text" placeholder="Bạn tìm sách gì?">
       <button>Tìm kiếm</button>
     </form>
     <div class="icons">
-      <a class="icon-box" href="sell.html"><b>✍️</b>Đăng bán</a>
-      <a class="icon-box" href="cart.html"><b>🛍️</b>Giỏ hàng<span class="badge" id="cart">0</span></a>
+      <div class="icon-box"><b>👤</b>Đăng nhập</div>
+      <div class="icon-box"><b>🛍️</b>Giỏ hàng<span class="badge" id="cart">0</span></div>
     </div>
   </div>
 </header>
@@ -45,11 +43,12 @@
     <button class="menu-toggle" id="menu-toggle">☰</button>
     <ul id="menu">
       <li><a href="index.html" class="active">Trang chủ</a></li>
-      <li><a href="books.html">Sách</a></li>
-      <li><a href="sell.html">Đăng bán</a></li>
+      <li><a href="#">Giới thiệu</a></li>
+      <li><a href="#">Thu mua sách cũ</a></li>
+      <li><a href="#">Tin về sách</a></li>
+      <li><a href="#">Liên hệ</a></li>
       <li><a href="recommend.html">Đề cử &amp; Đánh giá</a></li>
       <li><a href="chat.html">Tin nhắn</a></li>
-      <li><a href="about.html">Giới thiệu &amp; Liên hệ</a></li>
     </ul>
   </div>
 </nav>
@@ -62,8 +61,8 @@
       <h2>Sách cũ –<br><span>Giá trị không cũ</span></h2>
       <p>Hàng ngàn đầu sách cũ, sách hiếm, sách có chữ ký tác giả được tuyển chọn và bảo quản cẩn thận.</p>
       <div class="btns">
-        <a class="btn btn-gold" href="books.html">Mua sách ngay</a>
-        <a class="btn btn-outline" href="sell.html">Bán sách cho chúng tôi</a>
+        <button class="btn btn-gold">Mua sách ngay</button>
+        <button class="btn btn-outline">Bán sách cho chúng tôi</button>
       </div>
     </div>
     <div class="hero-img">📚</div>
@@ -71,22 +70,6 @@
 
   <div class="layout">
   <div class="main-col">
-
-<!-- Kết quả tìm kiếm (ẩn cho đến khi tìm) -->
-  <section id="search-results" hidden>
-    <div class="sec-head"><h3>Kết quả tìm kiếm</h3></div>
-    <div class="search-bar">
-      <span id="search-info"></span>
-      <select id="search-price" aria-label="Lọc theo giá">
-        <option value="">Mọi mức giá</option>
-        <option value="-200000">Dưới 200.000 đ</option>
-        <option value="200000-1000000">200.000 – 1.000.000 đ</option>
-        <option value="1000000-">Trên 1.000.000 đ</option>
-      </select>
-      <button type="button" id="search-clear">Xóa tìm kiếm</button>
-    </div>
-    <div class="grid" id="search-grid"></div>
-  </section>
 
   <!-- 5. Danh mục -->
   <section>
@@ -111,35 +94,35 @@
   <!-- 7. Sách mới về -->
   
   <section>
-    <div class="sec-head"><h3>Sách nổi bật</h3><a href="books.html">Xem tất cả ›</a></div>
+    <div class="sec-head"><h3>Sách mới về</h3><a href="#">Xem tất cả ›</a></div>
     <div class="grid">
       
       <div class="book">
-        <div class="cover" style="background:#7a5c3e">Truyện Kiều (bản chú giải)</div>
+        <img class="cover" src="images/covers/truyen-kieu-ban-chu-giai.svg" alt="Bìa sách Truyện Kiều (bản chú giải)" loading="lazy" style="width:100%;padding:0;object-fit:cover">
         <h4>Truyện Kiều (bản chú giải) - Nguyễn Du</h4>
         <div class="price">250.000 đ</div>
       </div>
       
       <div class="book">
-        <div class="cover" style="background:#2f5d50">Tuổi thơ dữ dội</div>
+        <img class="cover" src="images/covers/tuoi-tho-du-doi.svg" alt="Bìa sách Tuổi thơ dữ dội" loading="lazy" style="width:100%;padding:0;object-fit:cover">
         <h4>Tuổi thơ dữ dội - Phùng Quán</h4>
         <div class="price">180.000 đ</div>
       </div>
       
       <div class="book">
-        <div class="cover" style="background:#8a3b2e">Vang bóng một thời</div>
+        <img class="cover" src="images/covers/vang-bong-mot-thoi.svg" alt="Bìa sách Vang bóng một thời" loading="lazy" style="width:100%;padding:0;object-fit:cover">
         <h4>Vang bóng một thời - Nguyễn Tuân</h4>
         <div class="price">320.000 đ</div>
       </div>
       
       <div class="book">
-        <div class="cover" style="background:#3e4a6b">Nỗi buồn chiến tranh</div>
+        <img class="cover" src="images/covers/noi-buon-chien-tranh.svg" alt="Bìa sách Nỗi buồn chiến tranh" loading="lazy" style="width:100%;padding:0;object-fit:cover">
         <h4>Nỗi buồn chiến tranh - Bảo Ninh</h4>
         <div class="price">210.000 đ</div>
       </div>
       
       <div class="book">
-        <div class="cover" style="background:#6b5a2e">Đất rừng phương Nam</div>
+        <img class="cover" src="images/covers/dat-rung-phuong-nam.svg" alt="Bìa sách Đất rừng phương Nam" loading="lazy" style="width:100%;padding:0;object-fit:cover">
         <h4>Đất rừng phương Nam - Đoàn Giỏi</h4>
         <div class="price">150.000 đ</div>
       </div>
@@ -153,30 +136,30 @@
     <p>Sách cũ chất đầy tủ, bỏ thì tiếc, giữ thì chật nhà. Gửi ảnh cho chúng tôi để được báo giá từng cuốn.
        Ưng giá mới bán: cửa hàng đến tận nhà lấy sách, trả tiền ngay.</p>
     <div class="btns">
-      <a class="btn btn-gold" href="sell.html">Đăng ký bán sách</a>
-      <a class="btn btn-outline" href="about.html#contact">Liên hệ qua Zalo</a>
+      <button class="btn btn-gold">Đăng ký bán sách</button>
+      <button class="btn btn-outline">Gửi ảnh sách qua Zalo</button>
     </div>
     <div class="hours">Mở cửa <b class="gold">8h00 đến 21h00</b> hằng ngày</div>
   </section>
 
   <!-- 10. Tin về sách -->
   <section>
-    <div class="sec-head"><h3>Tin về sách</h3><a href="about.html#news">Xem tất cả ›</a></div>
+    <div class="sec-head"><h3>Tin về sách</h3><a href="#">Xem tất cả ›</a></div>
     <div class="news">
       
       <div class="news-card">
         <div class="news-img">📰</div>
-        <div class="news-body"><h4>Cách bảo quản sách cũ không bị ố vàng</h4><small>Thứ Hai, 16/11/2026</small><a href="about.html#news">Đọc tiếp ›</a></div>
+        <div class="news-body"><h4>Cách bảo quản sách cũ không bị ố vàng</h4><small>Thứ Hai, 16/11/2026</small><a href="#">Đọc tiếp ›</a></div>
       </div>
       
       <div class="news-card">
         <div class="news-img">📰</div>
-        <div class="news-body"><h4>5 cuốn sách hiếm đáng sưu tầm năm nay</h4><small>Thứ Năm, 12/11/2026</small><a href="about.html#news">Đọc tiếp ›</a></div>
+        <div class="news-body"><h4>5 cuốn sách hiếm đáng sưu tầm năm nay</h4><small>Thứ Năm, 12/11/2026</small><a href="#">Đọc tiếp ›</a></div>
       </div>
       
       <div class="news-card">
         <div class="news-img">📰</div>
-        <div class="news-body"><h4>Hành trình một cuốn sách cũ tìm chủ mới</h4><small>Chủ Nhật, 08/11/2026</small><a href="about.html#news">Đọc tiếp ›</a></div>
+        <div class="news-body"><h4>Hành trình một cuốn sách cũ tìm chủ mới</h4><small>Chủ Nhật, 08/11/2026</small><a href="#">Đọc tiếp ›</a></div>
       </div>
       
     </div>
@@ -188,40 +171,40 @@
   <aside class="sidebar">
     <h3>Sách bán chạy</h3>
     
-    <a href="books.html?q=Âm+thanh+và+cuồng+nộ" class="side-item">
-      <div class="side-cover" style="background:#7a5c3e"></div>
+    <a href="#" class="side-item">
+      <img class="side-cover" src="images/covers/am-thanh-va-cuong-no.svg" alt="Bìa sách Âm thanh và cuồng nộ" loading="lazy" style="object-fit:cover">
       <div>
         <h4>Âm thanh và cuồng nộ - William Faulkner</h4>
         <div class="price">1.500.000 đ</div>
       </div>
     </a>
     
-    <a href="books.html?q=Tình+cao+thượng+(bản+đặc+biệt)" class="side-item">
-      <div class="side-cover" style="background:#2f5d50"></div>
+    <a href="#" class="side-item">
+      <img class="side-cover" src="images/covers/tinh-cao-thuong-ban-dac-biet.svg" alt="Bìa sách Tình cao thượng (bản đặc biệt)" loading="lazy" style="object-fit:cover">
       <div>
         <h4>Tình cao thượng (bản đặc biệt) - Nguyễn Mạnh Côn</h4>
         <div class="price">Liên hệ</div>
       </div>
     </a>
     
-    <a href="books.html?q=Combo+truyện+tranh+70+tập" class="side-item">
-      <div class="side-cover" style="background:#8a3b2e"></div>
+    <a href="#" class="side-item">
+      <img class="side-cover" src="images/covers/combo-truyen-tranh-70-tap.svg" alt="Bìa sách Combo truyện tranh 70 tập" loading="lazy" style="object-fit:cover">
       <div>
         <h4>Combo truyện tranh 70 tập - Nhiều tác giả</h4>
         <div class="price">1.050.000 đ</div>
       </div>
     </a>
     
-    <a href="books.html?q=Số+đỏ+(bản+in+1936)" class="side-item">
-      <div class="side-cover" style="background:#3e4a6b"></div>
+    <a href="#" class="side-item">
+      <img class="side-cover" src="images/covers/so-do-ban-in-1936.svg" alt="Bìa sách Số đỏ (bản in 1936)" loading="lazy" style="object-fit:cover">
       <div>
         <h4>Số đỏ (bản in 1936) - Vũ Trọng Phụng</h4>
         <div class="price">850.000 đ</div>
       </div>
     </a>
     
-    <a href="books.html?q=Dế+mèn+phiêu+lưu+ký" class="side-item">
-      <div class="side-cover" style="background:#6b5a2e"></div>
+    <a href="#" class="side-item">
+      <img class="side-cover" src="images/covers/de-men-phieu-luu-ky.svg" alt="Bìa sách Dế mèn phiêu lưu ký" loading="lazy" style="object-fit:cover">
       <div>
         <h4>Dế mèn phiêu lưu ký - Tô Hoài</h4>
         <div class="price">120.000 đ</div>
@@ -236,8 +219,8 @@
 <footer>
   <div class="container foot">
     <div><h5>SÁCH CỦA BẠN</h5><p style="opacity:.9;line-height:1.6">Giữ gìn tri thức - Kết nối giá trị</p></div>
-    <div><h5>Về chúng tôi</h5><ul><li><a href="about.html">Giới thiệu</a></li><li><a href="about.html#news">Tin về sách</a></li></ul></div>
-    <div><h5>Mua bán</h5><ul><li><a href="books.html">Sách</a></li><li><a href="cart.html">Giỏ hàng</a></li><li><a href="sell.html">Đăng bán</a></li></ul></div>
+    <div><h5>Về chúng tôi</h5><ul><li>Giới thiệu</li><li>Tin về sách</li><li>Tuyển dụng</li></ul></div>
+    <div><h5>Chính sách</h5><ul><li>Đổi trả</li><li>Vận chuyển</li><li>Bảo mật</li></ul></div>
     <div><h5>Liên hệ</h5><ul><li>📍 Địa chỉ cửa hàng của bạn</li><li>🕗 8h00 đến 21h00</li><li>Facebook · Zalo</li></ul></div>
   </div>
   <div class="copy">© 2026 SÁCH CỦA BẠN. All rights reserved.</div>
@@ -245,12 +228,10 @@
 
 <!-- 12. Nút nổi (không có nút gọi điện) -->
 <div class="float">
-  <a href="about.html#contact" class="f-map">📍</a>
-  <a href="about.html#contact" class="f-zalo">Zalo</a>
+  <a href="#" class="f-map">📍</a>
+  <a href="#" class="f-zalo">Zalo</a>
 </div>
 
-<script src="js/data.js"></script>
 <script src="js/main.js"></script>
-<script src="js/search.js"></script>
 </body>
 </html>
