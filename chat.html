@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trò chuyện - Sách cũ</title>
+  <link rel="stylesheet" href="css/chat.css">
+</head>
+<body>
+  <!-- Menu: sửa tên file cho khớp với menu trong index.html của nhóm -->
+  <nav class="menu">
+    <a href="index.html">Trang chủ</a>
+    <a href="books.html">Sách</a>
+    <a href="sell.html">Đăng bán</a>
+    <a href="chat.html" class="active">Tin nhắn</a>
+    <a href="about.html">Giới thiệu</a>
+  </nav>
+
+  <main class="chat-app">
+    <aside class="conv-list">
+      <h2>Cuộc trò chuyện</h2>
+      <button class="conv active" data-id="minh">
+        <strong>Minh (người bán)</strong>
+        <span>Harry Potter tập 1 - 45.000đ</span>
+      </button>
+      <button class="conv" data-id="lan">
+        <strong>Lan (người mua)</strong>
+        <span>Giáo trình Giải tích 1 - 30.000đ</span>
+      </button>
+    </aside>
+
+    <section class="chat-box">
+      <header class="chat-header">
+        <h2 id="chat-title">Minh (người bán)</h2>
+        <p id="chat-book">Harry Potter tập 1 - 45.000đ</p>
+      </header>
+
+      <div class="messages" id="messages">
+        <!-- Tin nhắn mẫu: sẽ được js/chat.js hiển thị -->
+        <div class="msg them">Chào bạn, cuốn Harry Potter này còn không?</div>
+        <div class="msg me">Còn nhé, sách còn khá mới, bìa hơi cũ.</div>
+        <div class="msg them">Bạn có thể bớt giá được không?</div>
+      </div>
+
+      <div class="input-row">
+        <input type="text" id="msg-input" placeholder="Nhập tin nhắn..." autocomplete="off">
+        <button id="send-btn">Gửi</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/chat.js"></script>
+</body>
+</html>
